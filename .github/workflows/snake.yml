@@ -1,0 +1,46 @@
+name: Animar contribuições
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/snake.yml']
+  schedule:
+    - cron: '17 5 * * *'
+permissions: {}
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/light.svg
+            dist/dark.svg?palette=github-dark
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snake
+          path: dist/*.svg
+  publicar:
+    needs: gerar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if git ls-remote --exit-code --heads origin snake-animation; then
+            git fetch origin snake-animation
+            git switch -c snake-animation FETCH_HEAD
+          else
+            git switch --orphan snake-animation
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: snake
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add light.svg dark.svg
+          git diff --cached --quiet || git commit -m 'Atualizar animação de contribuições'
+          git push origin HEAD:snake-animation
