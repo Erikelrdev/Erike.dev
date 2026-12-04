@@ -12,6 +12,7 @@ Olá! Sou **Yan Erike Lara Dias**, estudante de **Engenharia de Software**. Gost
 
 ### Onde me encontrar
 
+[![E-mail](https://img.shields.io/badge/E--mail-111111?style=for-the-badge&logo=gmail&logoColor=FF00F6)](mailto:ericklaradiasyan@gmail.com)
 [![GitHub](https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=FF00F6)](https://github.com/ericklaradiasyan-gif)
 
 ### Tecnologias que estudo
