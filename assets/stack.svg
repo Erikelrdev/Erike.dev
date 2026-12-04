@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="164" viewBox="0 0 300 164" role="img">
+<title>Stack de Erike.dev. JavaScript é a linguagem principal.</title>
+<desc>Java, HTML, CSS e PHP complementam a stack. A barra é ilustrativa.</desc>
+<rect x=".5" y=".5" width="299" height="163" rx="5" stroke="white"/>
+<clipPath id="bar"><rect x="24" y="53" width="252" height="8" rx="4"/></clipPath>
+<g clip-path="url(#bar)"><rect x="24" y="53" width="152" height="8" fill="#f1e05a"/><rect x="176" y="53" width="25" height="8" fill="#ce8d29"/><rect x="201" y="53" width="25" height="8" fill="#e34c26"/><rect x="226" y="53" width="25" height="8" fill="#9966db"/><rect x="251" y="53" width="25" height="8" fill="#8892bf"/></g>
+<g fill="white" font-family="Segoe UI, Arial, sans-serif">
+<text x="24" y="35" font-size="18" font-weight="700">Stack</text>
+<circle cx="29" cy="84" r="5" fill="#f1e05a"/><text x="41" y="88" font-size="15" font-weight="700">JavaScript · principal</text>
+<circle cx="29" cy="111" r="5" fill="#ce8d29"/><text x="41" y="115" font-size="13" font-weight="400">Java</text>
+<circle cx="162" cy="111" r="5" fill="#e34c26"/><text x="174" y="115" font-size="13" font-weight="400">HTML</text>
+<circle cx="29" cy="137" r="5" fill="#9966db"/><text x="41" y="141" font-size="13" font-weight="400">CSS</text>
+<circle cx="162" cy="137" r="5" fill="#8892bf"/><text x="174" y="141" font-size="13" font-weight="400">PHP</text>
+</g></svg>
