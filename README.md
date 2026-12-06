@@ -2,7 +2,7 @@
 
 Loja de presentes e decoração com catálogo e carrinho.
 
-[**Ver código e QR code**](./foto-pantanal) · [**Abrir a loja**](https://foto-pantanal-presentes.lovable.app/)
+[**Ver código e QR code**](https://github.com/Erikelrdev/foto-pantanal) · [**Abrir a loja**](https://foto-pantanal-presentes.lovable.app/)
 
 ---
 
