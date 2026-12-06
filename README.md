@@ -1,3 +1,11 @@
+## Projeto em destaque · Foto Pantanal
+
+Loja de presentes e decoração com catálogo e carrinho.
+
+[**Ver código e QR code**](./foto-pantanal) · [**Abrir a loja**](https://foto-pantanal-presentes.lovable.app/)
+
+---
+
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=F1F1F1&center=true&vCenter=true&width=524&lines=%E2%8A%B9%20Bem-vindo%20ao%20meu%20perfil!%20%CB%99%E1%B5%95%CB%99%20%E2%8A%B9">
