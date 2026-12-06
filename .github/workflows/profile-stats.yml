@@ -1,0 +1,51 @@
+name: Estatísticas públicas
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '26 7 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-stats.yml']
+permissions: {}
+concurrency: profile-stats
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Gerar e publicar cartão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" -f query='query($login:String!){user(login:$login){followers{totalCount} contributionsCollection{totalCommitContributions totalPullRequestContributions totalIssueContributions contributionCalendar{totalContributions}}}}' > user.json
+          gh api --paginate --slurp "users/$GITHUB_REPOSITORY_OWNER/repos?type=owner&per_page=100" > repos.json
+          python3 - <<'PY'
+          import json
+          u=json.load(open('user.json'))['data']['user']
+          c=u['contributionsCollection']
+          repos=[r for page in json.load(open('repos.json')) for r in page if not r['private']]
+          assert repos
+          left=[('Contribuições',c['contributionCalendar']['totalContributions']),('Commits',c['totalCommitContributions']),('Pull requests',c['totalPullRequestContributions']),('Issues criadas',c['totalIssueContributions'])]
+          right=[('Repositórios',len(repos)),('Estrelas recebidas',sum(r['stargazers_count'] for r in repos)),('Seguidores',u['followers']['totalCount'])]
+          s=['<svg xmlns="http://www.w3.org/2000/svg" width="458" height="164" viewBox="0 0 458 164"><title>Estatísticas públicas de Erike.dev</title><rect x=".5" y=".5" width="457" height="163" rx="5" stroke="white"/><g fill="white" font-family="Segoe UI,Arial,sans-serif"><text x="21" y="31" font-size="18" font-weight="700">Erike.dev no GitHub</text><path stroke="#444" d="M229 48V146"/>']
+          for x,title,rows in [(21,'Últimos 12 meses',left),(249,'Perfil público',right)]:
+              s.append(f'<text x="{x}" y="58" font-size="14" fill="#f1e05a" font-weight="700">{title}</text>')
+              for i,(label,v) in enumerate(rows):
+                  y=81+i*21
+                  s.append(f'<text x="{x}" y="{y}" font-size="14">{label}</text><text x="{x+187}" y="{y}" font-size="15" font-weight="700" text-anchor="end">{int(v)}</text>')
+          open('stats.svg','w').write(''.join(s)+'</g></svg>')
+          PY
+          gh auth setup-git
+          git init -b profile-metrics output
+          cd output
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads origin profile-metrics; then
+            git fetch --depth=1 origin profile-metrics
+            git switch -C profile-metrics FETCH_HEAD
+          fi
+          cp ../stats.svg stats.svg
+          git add stats.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Atualizar números do perfil'
+          git push origin HEAD:profile-metrics
